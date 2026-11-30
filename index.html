@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gerador de Ícones (.ico) | JC Duailibi</title>
+  <title>Gerador de Ícones (.ico e Web/PNG) | JC Duailibi</title>
   <style>
     :root {
       --bg: #f3f3f3;
@@ -56,9 +56,9 @@
     }
 
     .container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 22px 18px 32px;
+      padding: 22px 18px 34px;
     }
 
     header {
@@ -190,7 +190,7 @@
       color: var(--accent-fg);
       border-color: var(--accent);
       font-weight: 600;
-      padding: 9px 18px;
+      padding: 9px 16px;
     }
 
     .btn-primary:hover:not(:disabled) {
@@ -289,6 +289,13 @@
       }
     }
 
+    .web-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px 12px;
+      margin-bottom: 12px;
+    }
+
     .check-label,
     .radio-label {
       display: inline-flex;
@@ -297,6 +304,11 @@
       font-size: 0.9rem;
       cursor: pointer;
       user-select: none;
+    }
+
+    .size-tag {
+      color: var(--muted);
+      font-size: 0.78rem;
     }
 
     input[type="checkbox"],
@@ -395,10 +407,19 @@
       display: flex;
       gap: 10px;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     .output-row .text-input {
       flex: 1;
+      min-width: 200px;
+    }
+
+    .web-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
     }
 
     .footer-bar {
@@ -408,6 +429,13 @@
       gap: 12px;
       margin-top: 16px;
       flex-wrap: wrap;
+    }
+
+    .actions-right {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
     }
 
     .status {
@@ -441,7 +469,7 @@
     <header>
       <div class="title-group">
         <h1>Gerador de Ícones</h1>
-        <span class="subtitle">Converta qualquer imagem em .ico multi-resolução direto no navegador</span>
+        <span class="subtitle">Converta imagens em .ico e ícones PNG para Web / PWA direto no navegador</span>
       </div>
       <button type="button" id="themeBtn" class="theme-btn" title="Alternar tema claro/escuro">
         <span id="themeIcon">☾</span>
@@ -475,9 +503,9 @@
 
       <!-- Coluna direita agrupada -->
       <div style="display: flex; flex-direction: column; gap: 14px;">
-        <!-- 2. Tamanhos -->
+        <!-- 2. Tamanhos do .ico -->
         <section class="card">
-          <h2>2. Tamanhos do ícone</h2>
+          <h2>2. Tamanhos do ícone (.ico)</h2>
           <div id="sizesGrid" class="sizes-grid"></div>
           <div class="quick-actions">
             <button type="button" id="btnDefault" class="btn">Padrão Windows</button>
@@ -506,9 +534,22 @@
         </section>
       </div>
 
-      <!-- 4. Arquivo de saída -->
+      <!-- 4. Extras para Web / PNG -->
       <section class="card span-2">
-        <h2>4. Nome do arquivo de saída</h2>
+        <h2>4. Extras para Web, Favicon e PWA (PNGs avulsos)</h2>
+        <div id="webSizesGrid" class="web-grid"></div>
+        <div class="web-actions">
+          <button type="button" id="btnWebFavicon" class="btn">Favicon básico (16, 32)</button>
+          <button type="button" id="btnWebPwa" class="btn">Pacote Web / PWA (180, 192, 512)</button>
+          <button type="button" id="btnWebAll" class="btn">Todos os extras</button>
+          <button type="button" id="btnWebClear" class="btn">Limpar extras</button>
+          <span class="hint">Os PNGs selecionados são baixados individualmente</span>
+        </div>
+      </section>
+
+      <!-- 5. Nome do arquivo de saída -->
+      <section class="card span-2">
+        <h2>5. Nome do arquivo .ico de saída</h2>
         <div class="output-row">
           <input type="text" id="outputName" class="text-input" placeholder="icone.ico" />
           <span class="hint">Salvo diretamente na pasta Downloads do navegador</span>
@@ -518,7 +559,10 @@
 
     <div class="footer-bar">
       <div id="statusMsg" class="status">Escolha uma imagem para começar.</div>
-      <button type="button" id="generateBtn" class="btn btn-primary" disabled>Gerar e baixar .ico</button>
+      <div class="actions-right">
+        <button type="button" id="downloadPngsBtn" class="btn" disabled>Baixar PNGs Web</button>
+        <button type="button" id="generateBtn" class="btn btn-primary" disabled>Gerar e baixar .ico</button>
+      </div>
     </div>
 
     <footer class="credits">
